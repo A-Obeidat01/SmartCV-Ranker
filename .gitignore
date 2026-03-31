@@ -1,0 +1,35 @@
+__pycache__/
+*.pyc
+
+# Python virtual environments
+venv/
+env/
+hr_env/
+api_env/
+.venv/
+
+# Build folders
+build/
+dist/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backend uploads and temp files
+backend/uploads/
+backend/chroma_db/
+*.sqlite3
+*.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Environment files
+.env
+.env.*
