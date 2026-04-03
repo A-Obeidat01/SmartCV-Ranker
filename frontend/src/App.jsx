@@ -13,13 +13,19 @@ export default function App() {
   const [baseUrl, setBaseUrl] = useState("http://127.0.0.1:8000");
 
   const [jobForm, setJobForm] = useState({
-    job_title: "Backend Developer",
+    job_title: "Job Title",
     job_description:
-      "Looking for a Backend Developer with experience in Python, FastAPI, SQL, Docker, REST APIs, and clean architecture.",
+      "Job Description: A brief summary of the job responsibilities and requirements.",
     required_level: "junior",
     top_n: 3,
     question_type: "technical",
     questions_count: 5,
+    evaluation_weights: {
+      technical_skills: 40,
+      relevant_projects: 25,
+      experience: 20,
+      education: 15,
+    },
   });
 
   const [uploadFiles, setUploadFiles] = useState([]);
@@ -157,16 +163,16 @@ export default function App() {
   };
 
   const SectionCard = ({ icon: Icon, title, description, children }) => (
-    <div className="rounded-3xl bg-white shadow-sm border border-slate-200">
-      <div className="p-6 border-b border-slate-100">
+    <div className="rounded-3xl border border-slate-800 bg-slate-950/70 backdrop-blur-xl shadow-[0_0_30px_rgba(15,23,42,0.6)] transition duration-300 hover:-translate-y-1 hover:border-cyan-500/30 hover:shadow-[0_0_40px_rgba(34,211,238,0.12)]">
+      <div className="p-6 border-b border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="rounded-2xl bg-slate-100 p-3">
-            <Icon className="w-5 h-5 text-slate-700" />
+          <div className="rounded-2xl border border-cyan-500/10 bg-cyan-500/10 p-3">
+            <Icon className="w-5 h-5 text-cyan-300" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+            <h2 className="text-lg font-semibold text-white">{title}</h2>
             {description ? (
-              <p className="text-sm text-slate-500 mt-1">{description}</p>
+              <p className="text-sm text-slate-400 mt-1">{description}</p>
             ) : null}
           </div>
         </div>
@@ -197,59 +203,96 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#020617] text-white">
       <div className="max-w-7xl mx-auto p-6 space-y-6">
-        <div className="grid lg:grid-cols-[1.5fr_0.9fr] gap-6">
-          <div className="rounded-3xl bg-white shadow-lg border border-slate-200 p-8">
-            <div className="flex flex-wrap gap-2 mb-4">
-              <span className="rounded-full bg-slate-900 text-white px-4 py-1.5 text-xs font-medium">
-                AI Hiring Assistant
-              </span>
-              <span className="rounded-full bg-slate-100 text-slate-700 px-4 py-1.5 text-xs font-medium">
-                FastAPI Backend
-              </span>
-              <span className="rounded-full bg-slate-100 text-slate-700 px-4 py-1.5 text-xs font-medium">
-                LLM Evaluation
-              </span>
-              <span className="rounded-full bg-slate-100 text-slate-700 px-4 py-1.5 text-xs font-medium">
-                Interview Questions
-              </span>
-            </div>
-
-            <h1 className="text-3xl font-bold text-slate-900 mb-3">
-              Recruitment Dashboard
-            </h1>
-
-            <p className="text-slate-600 leading-7 max-w-3xl">
-              Save the job requirements, upload candidate CVs, parse them,
-              evaluate each candidate with the LLM, rank the results, and
-              generate personalized interview questions from one interface.
-            </p>
+        <div className="relative overflow-hidden rounded-[36px] border border-slate-800 bg-[#050816] p-8 lg:p-10 shadow-[0_0_60px_rgba(59,130,246,0.12)]">
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute -top-32 left-10 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl" />
+            <div className="absolute top-20 right-0 h-80 w-80 rounded-full bg-blue-600/10 blur-3xl" />
+            <div className="absolute bottom-0 left-1/3 h-60 w-60 rounded-full bg-violet-500/10 blur-3xl" />
           </div>
 
-          <div className="rounded-3xl bg-white shadow-sm border border-slate-200 p-6">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="rounded-2xl bg-slate-100 p-3">
-                <Server className="w-5 h-5 text-slate-700" />
+          <div className="relative grid lg:grid-cols-[1.5fr_0.9fr] gap-8 items-start">
+            <div>
+              <div className="flex flex-wrap gap-3 mb-6">
+                <span className="rounded-full border border-cyan-400/20 bg-cyan-500/10 px-4 py-2 text-xs font-semibold tracking-wide text-cyan-200">
+                  AI Hiring Assistant
+                </span>
+
+                <span className="rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-medium text-slate-300">
+                  FastAPI Backend
+                </span>
+
+                <span className="rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-medium text-slate-300">
+                  LLM Candidate Evaluation
+                </span>
+
+                <span className="rounded-full border border-slate-700 bg-slate-900/70 px-4 py-2 text-xs font-medium text-slate-300">
+                  Personalized Interview Questions
+                </span>
               </div>
-              <div>
-                <h2 className="text-lg font-semibold text-slate-900">
-                  Backend Settings
-                </h2>
-                <p className="text-sm text-slate-500">
-                  Set your API base URL before using the workflow.
-                </p>
+
+              <h1 className="max-w-4xl text-4xl lg:text-6xl font-black leading-tight text-white">
+                Hire Better Candidates
+                <span className="block bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
+                  With Obeidat Hire
+                </span>
+              </h1>
+
+              <p className="mt-6 max-w-3xl text-base lg:text-lg leading-8 text-slate-300">
+                Upload CVs, evaluate candidates with your local LLM workflow, rank the
+                best profiles, and automatically generate personalized interview
+                questions from one modern recruitment dashboard.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-5 py-4 backdrop-blur">
+                  <p className="text-2xl font-bold text-white">1000+</p>
+                  <p className="text-sm text-slate-400">Candidate CVs</p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-5 py-4 backdrop-blur">
+                  <p className="text-2xl font-bold text-white">LLM</p>
+                  <p className="text-sm text-slate-400">Candidate Evaluation</p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-5 py-4 backdrop-blur">
+                  <p className="text-2xl font-bold text-white">Top N</p>
+                  <p className="text-sm text-slate-400">Smart Ranking</p>
+                </div>
               </div>
             </div>
 
-            <input
-              value={baseUrl}
-              onChange={(e) => setBaseUrl(e.target.value)}
-              placeholder="http://127.0.0.1:8000"
-              className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
-            />
+            <div className="rounded-3xl border border-slate-800 bg-slate-950/70 p-6 backdrop-blur-xl shadow-[0_0_40px_rgba(59,130,246,0.08)]">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="rounded-2xl bg-cyan-500/10 p-3 border border-cyan-400/10">
+                  <Server className="w-5 h-5 text-cyan-300" />
+                </div>
 
-            <p className="mt-3 text-sm text-slate-500 break-all">{baseUrl}</p>
+                <div>
+                  <h2 className="text-lg font-semibold text-white">
+                    Backend Settings
+                  </h2>
+                  <p className="text-sm text-slate-400">
+                    Configure your FastAPI endpoint before running the workflow.
+                  </p>
+                </div>
+              </div>
+
+              <input
+                value={baseUrl}
+                onChange={(e) => setBaseUrl(e.target.value)}
+                placeholder="http://127.0.0.1:8000"
+                className="w-full rounded-2xl border border-slate-700 bg-slate-900/80 px-4 py-4 text-white outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10"
+              />
+
+              <div className="mt-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+                <p className="text-xs uppercase tracking-[0.2em] text-slate-500 mb-2">
+                  Active Endpoint
+                </p>
+                <p className="break-all text-sm text-cyan-300">{baseUrl}</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -293,7 +336,7 @@ export default function App() {
                 />
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  <input
+                  <select
                     value={jobForm.required_level}
                     onChange={(e) =>
                       setJobForm((prev) => ({
@@ -301,9 +344,13 @@ export default function App() {
                         required_level: e.target.value,
                       }))
                     }
-                    placeholder="junior / mid / senior"
-                    className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
-                  />
+                    className="w-full rounded-2xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-white outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10"
+                  >
+                    <option value="fresher">Fresh</option>
+                    <option value="junior">Junior</option>
+                    <option value="mid">Mid</option>
+                    <option value="senior">Senior</option>
+                  </select>
 
                   <input
                     type="number"
@@ -318,7 +365,7 @@ export default function App() {
                     className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
                   />
 
-                  <input
+                  <select
                     value={jobForm.question_type}
                     onChange={(e) =>
                       setJobForm((prev) => ({
@@ -326,9 +373,12 @@ export default function App() {
                         question_type: e.target.value,
                       }))
                     }
-                    placeholder="technical / behavioral / mixed"
-                    className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
-                  />
+                    className="w-full rounded-2xl border border-slate-700 bg-slate-900/80 px-4 py-3 text-white outline-none transition focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/10"
+                  >
+                    <option value="behavioral">Behavioral</option>
+                    <option value="technical">Technical</option>
+                    <option value="mixed">Mixed</option>
+                  </select>
                 </div>
 
                 <input
@@ -343,6 +393,72 @@ export default function App() {
                   placeholder="Questions count"
                   className="w-full max-w-xs rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
                 />
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <input
+                    type="number"
+                    value={jobForm.evaluation_weights.technical_skills}
+                    onChange={(e) =>
+                      setJobForm((prev) => ({
+                        ...prev,
+                        evaluation_weights: {
+                          ...prev.evaluation_weights,
+                          technical_skills: Number(e.target.value),
+                        },
+                      }))
+                    }
+                    placeholder="Technical Skills Weight"
+                    className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
+                  />
+
+                  <input
+                    type="number"
+                    value={jobForm.evaluation_weights.relevant_projects}
+                    onChange={(e) =>
+                      setJobForm((prev) => ({
+                        ...prev,
+                        evaluation_weights: {
+                          ...prev.evaluation_weights,
+                          relevant_projects: Number(e.target.value),
+                        },
+                      }))
+                    }
+                    placeholder="Relevant Projects Weight"
+                    className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
+                  />
+
+                  <input
+                    type="number"
+                    value={jobForm.evaluation_weights.experience}
+                    onChange={(e) =>
+                      setJobForm((prev) => ({
+                        ...prev,
+                        evaluation_weights: {
+                          ...prev.evaluation_weights,
+                          experience: Number(e.target.value),
+                        },
+                      }))
+                    }
+                    placeholder="Experience Weight"
+                    className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
+                  />
+
+                  <input
+                    type="number"
+                    value={jobForm.evaluation_weights.education}
+                    onChange={(e) =>
+                      setJobForm((prev) => ({
+                        ...prev,
+                        evaluation_weights: {
+                          ...prev.evaluation_weights,
+                          education: Number(e.target.value),
+                        },
+                      }))
+                    }
+                    placeholder="Education Weight"
+                    className="w-full rounded-2xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-slate-300"
+                  />
+                </div>
 
                 <ActionButton
                   onClick={handleSaveJob}
@@ -419,7 +535,7 @@ export default function App() {
               description="Runs the evaluation endpoint using the currently stored job."
             >
               <div className="space-y-4">
-                <p className="text-sm text-slate-600 leading-7">
+                <p className="text-sm text-slate-400 leading-7">
                   This step compares each parsed CV against the saved job title,
                   description, and required level.
                 </p>

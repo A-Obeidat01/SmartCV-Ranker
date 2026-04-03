@@ -69,7 +69,9 @@ def generate_questions_for_candidate(
     1. Generate exactly {questions_count} interview questions.
     2. Make the questions personalized to this candidate.
     3. Base the questions on the candidate's actual skills and experiences from the CV.
-    4. Focus also on weak or missing areas mentioned in the evaluation.
+    4. Focus mainly on the required skills and requirements from the job description that are weak, missing, or insufficient in the candidate evaluation.
+    5. If the candidate is missing an important required skill, generate questions that test whether the candidate actually knows it.
+    6. Prioritize weak areas over strong areas when generating the questions.
     5. Adjust the difficulty based on the required level:
        - Junior: basic understanding and practical application
        - Mid: moderate depth and applied problem solving

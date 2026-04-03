@@ -1,4 +1,4 @@
-# AI Hiring Assistant
+# Obeidat Hire
 
 An offline-ready AI-powered recruitment system that helps HR teams analyze large numbers of CVs, rank candidates, and generate personalized interview questions.
 
@@ -25,6 +25,11 @@ The HR user enters:
 * Number of top candidates
 * Interview question type
 * Number of interview questions
+* Evaluation Weights
+  * Technical Skills
+  * Relevant Projects
+  * Experience
+  * Education
 
 The system stores this information and uses it in all later steps.
 
@@ -32,9 +37,15 @@ Example:
 
 ```json
 {
-  "job_title": "Backend Developer",
-  "job_description": "Looking for a Backend Developer with Python, FastAPI, SQL, Docker and REST API experience.",
+  "job_title": "Quality Assurance Engineering",
+  "job_description": "Bachelor's degree in Computer Science/IT or a related field One year of practical experience in Software Testing/QA Understanding of SDLC/STLC fundamentals and manual software testing Experience in preparing and implementing Test Cases and documenting errors",
   "required_level": "junior",
+  "evaluation_weights": {
+    "Technical Skills": 40,
+    "Relevant Projects": 25,
+    "Experience": 20,
+    "Education": 15
+  },
   "top_n": 3,
   "question_type": "technical",
   "questions_count": 5
@@ -69,15 +80,10 @@ The parser extracts:
 * Education
 * CV text
 
-Technologies used:
 
-* `pypdf`
-* `pytesseract`
-* `pdf2image`
-* `OpenCV`
 
 If a PDF already contains readable text, the system extracts it directly.
-If not, it falls back to OCR.
+If not, it falls back to Tesseract OCR.
 
 ---
 
@@ -98,10 +104,13 @@ Example output:
 
 ```json
 {
-  "file": "candidate1.pdf",
-  "score": 82,
-  "evaluation": "Candidate matches most required backend skills but lacks Docker experience."
-}
+      "file": "Abdalrahman Obeidat(1) (3).pdf",
+      "evaluation": "Score: 62 
+                    Technical Skills Score: 36 
+                    Relevant Projects Score: 30 
+                    Experience Score: 48 
+                    Education Score: 12"
+    }
 ```
 
 ---
@@ -113,25 +122,39 @@ After evaluation, candidates are sorted automatically based on their score.
 The system returns:
 
 * Job title
-* Required level
-* Ranked candidates
+* Required Level
+* Ranked Candidates
+  * File Name
+  * Score
+  * Why Selected
+  * Weak Areas
+  * Evaluation
 
 Example:
 
 ```json
 {
-  "job_title": "Backend Developer",
+    "job_title": "Quality Assurance Engineering",
   "required_level": "junior",
   "ranked_candidates": [
     {
-      "file": "candidate1.pdf",
-      "score": 90
-    },
-    {
-      "file": "candidate2.pdf",
-      "score": 74
+      "file": "Abdalrahman Obeidat(1) (3).pdf",
+      "score": 62,
+      "why_selected": [
+        "• Junior QA Engineer experience with hands-on training",
+        "• Familiarity with Selenium WebDriver and TestNG",
+        "• Good attention to detail and problem-solving skills"
+      ],
+      "weak_areas": [
+        "• Lack of education in Computer Science/IT or related field"
+      ],
+      "evaluation": "Score: 62 
+                    Technical Skills Score: 36 
+                    Relevant Projects Score: 30 
+                    Experience Score: 48 
+                    Education Score: 12"
     }
-  ]
+  ]              
 }
 ```
 
@@ -155,63 +178,7 @@ Example:
 * Senior candidate → advanced and scenario-based questions
 * Missing skill → extra question about that weakness
 
-Example output:
 
-```json
-{
-  "candidate": "candidate1.pdf",
-  "questions": [
-    "What is the difference between GET and POST in FastAPI?",
-    "How would you design a REST API for a login system?",
-    "You mentioned SQL experience. Explain INNER JOIN."
-  ]
-}
-```
-
----
-
-# Project Structure
-
-```text
-backend/
-│
-├── main.py
-├── models/
-│   └── schemas.py
-├── routers/
-│   ├── job_router.py
-│   ├── upload_router.py
-│   ├── cv_router.py
-│   ├── evaluation_llm_router.py
-│   ├── ranking_router.py
-│   └── interview_question_router.py
-│
-├── services/
-│   ├── job_service.py
-│   ├── upload_service.py
-│   ├── cv_service.py
-│   ├── evaluation_llm_service.py
-│   ├── ranking_service.py
-│   └── interview_question_service.py
-│
-├── storage/
-│   ├── current_job.json
-│   ├── parsed_cvs.json
-│   ├── evaluations.json
-│   └── ranked_candidates.json
-│
-└── uploaded_cvs/
-
-frontend/
-│
-├── src/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── assets/
-│
-├── package.json
-└── vite.config.js
-```
 
 ---
 
@@ -237,58 +204,9 @@ frontend/
 
 ---
 
-# API Endpoints
 
-## Job
 
-```text
-POST /jobs/job-understanding
-```
-
-## Upload CVs
-
-```text
-POST /upload/upload-cvs
-```
-
-## Parse CVs
-
-```text
-GET /cvs/parse-all-cvs
-```
-
-## Evaluate Candidates
-
-```text
-POST /evaluation-llm/evaluate-candidates-llm
-```
-
-## Rank Candidates
-
-```text
-POST /ranking/rank-candidates-llm
-```
-
-## Generate Interview Questions
-
-```text
-POST /interview-questions/generate-interview-questions
-```
-
----
-
-# Installation
-
-## 1. Clone the Repository
-
-```bash
-git clone https://github.com/your-username/ai-hiring-assistant.git
-cd ai-hiring-assistant
-```
-
----
-
-## 2. Backend Setup
+## 1. Backend Setup
 
 ```bash
 cd backend
@@ -317,7 +235,7 @@ http://127.0.0.1:8000/docs
 
 ---
 
-## 3. Install Ollama
+## 2. Install Ollama
 
 Install Ollama and pull the required model:
 
@@ -333,7 +251,7 @@ http://127.0.0.1:11434
 
 ---
 
-## 4. Frontend Setup
+## 3. Frontend Setup
 
 ```bash
 cd frontend
