@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from backend.database import Base, engine
+from backend.models import db_models
+
 from backend.routers import (
     job_router,
     cv_router,
@@ -8,6 +11,8 @@ from backend.routers import (
     evaluation_llm_router,
     interview_question_router,
 )
+
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 

@@ -95,7 +95,7 @@ Weak Areas:
 
 
 def evaluate_candidates_with_llm(job_data: dict):
-    cvs = parse_all_cvs()
+    cvs = parse_all_cvs(job_data["id"])
     results = []
 
     for cv in cvs:

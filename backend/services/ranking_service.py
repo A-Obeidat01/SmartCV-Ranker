@@ -2,17 +2,15 @@ from backend.services.evaluation_llm_services import evaluate_candidates_with_ll
 from backend.services.job_service import get_current_job
 
 
-def rank_candidates_with_llm():
-    # جلب الوظيفة الحالية المخزنة
-    job = get_current_job()
+def rank_candidates_with_llm(job_data: dict):
 
-    if not job:
+    if not job_data:
         return {
             "error": "No job found. Please create a job first via /jobs/job-understanding."
         }
 
     # تقييم جميع الـ CVs بناءً على الوظيفة المخزنة
-    evaluation_results = evaluate_candidates_with_llm(job)
+    evaluation_results = evaluate_candidates_with_llm(job_data)
     candidates = evaluation_results["candidates"]
 
     # استخراج الـ Score و Why Selected و Weak Areas من نص التقييم

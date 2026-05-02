@@ -38,9 +38,16 @@ def parse_single_cv(file_path: str):
     }
 
 
-def parse_all_cvs():
+def parse_all_cvs(job_id: int):
     results = []
-    for filename in os.listdir(UPLOAD_DIR):
-        file_path = os.path.join(UPLOAD_DIR, filename)
+
+    job_dir = os.path.join(UPLOAD_DIR, f"job_{job_id}")
+
+    if not os.path.exists(job_dir):
+        return []
+
+    for filename in os.listdir(job_dir):
+        file_path = os.path.join(job_dir, filename)
         results.append(parse_single_cv(file_path))
+
     return results
